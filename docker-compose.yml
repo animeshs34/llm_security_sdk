@@ -1,0 +1,11 @@
+services:
+  pijector-proxy:
+    build:
+      context: .
+      dockerfile: pijector/proxy/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - LLM_BASE_URL=https://api.openai.com/v1
+      - BLOCK_THRESHOLD=0.85
+    restart: always
